@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>CloudDesk | Support operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>cloud<span class="brand-light">desk</span></span></a>
+    <div class="workspace"><span class="workspace-dot"></span><span>Support workspace</span><span class="chevron">⌄</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <nav><a class="nav-item active" href="#tickets"><span>▦</span> Overview</a><a class="nav-item" href="#tickets"><span>▤</span> All tickets <b id="nav-count">0</b></a><a class="nav-item" href="#tickets"><span>◷</span> Activity</a></nav>
+    <p class="nav-label tools-label">TOOLS</p>
+    <a class="nav-item" href="#health"><span>⌁</span> System health</a>
+    <div class="sidebar-bottom"><div class="avatar">AS</div><div><strong>Alex Support</strong><small>Cloud support engineer</small></div><span class="more">···</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="live"><i></i> All systems operational</span><button class="icon-button" aria-label="Notifications">♧<em></em></button><div class="avatar small">AS</div></div></header>
+    <section class="page-heading"><div><p class="eyebrow" id="current-date">SUPPORT OPERATIONS</p><h1>Good morning, Alex <span>✳</span></h1><p class="subheading">Here’s what’s happening across your support queue.</p></div><button class="primary-button" id="new-ticket"><span>＋</span> New ticket</button></section>
+    <section class="stats-grid" aria-label="Ticket statistics">
+      <article class="stat-card"><div class="stat-top"><span>Total tickets</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="stat-total">—</div><div class="stat-foot">In your support queue</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Open</span><span class="stat-icon amber">◷</span></div><div class="stat-value" id="stat-open">—</div><div class="stat-foot"><span class="foot-dot amber-dot"></span>Needs attention</div></article>
+      <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon purple">↻</span></div><div class="stat-value" id="stat-progress">—</div><div class="stat-foot">Being worked on</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><div class="stat-value" id="stat-resolved">—</div><div class="stat-foot">Successfully closed</div></article>
+    </section>
+    <section class="health-strip" id="health"><div class="health-symbol">⌁</div><div class="health-copy"><strong>Service health</strong><span id="health-message">Checking API and database connectivity…</span></div><span class="health-status" id="health-status"><i></i> Checking</span><button class="text-button" id="refresh-health">Refresh <span>↗</span></button></section>
+    <section class="tickets-panel" id="tickets">
+      <div class="panel-heading"><div><h2>Support tickets</h2><p>Manage and track incoming support requests.</p></div><button class="secondary-button" id="refresh-tickets">↻ <span>Refresh</span></button></div>
+      <div class="filters"><div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search tickets…" aria-label="Search tickets"></div><label class="select-wrap"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="All">All statuses</option><option>Open</option><option>In Progress</option><option>Resolved</option></select></label></div>
+      <div class="table-scroll"><table><thead><tr><th>TICKET</th><th>CATEGORY</th><th>PRIORITY</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead><tbody id="ticket-rows"><tr><td colspan="6" class="empty">Loading tickets…</td></tr></tbody></table></div>
+      <div class="table-footer"><span id="result-count">Loading…</span><span>Demo data · Stored in PostgreSQL</span></div>
+    </section>
+    <footer>CloudDesk <span>·</span> A three-tier cloud support portfolio project <span class="footer-right">API <code>/api</code> · Built for learning</span></footer>
+  </main>
+  <dialog id="ticket-dialog"><form id="ticket-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">SUPPORT QUEUE</p><h2>Create a ticket</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div><label>Issue title<input name="title" maxlength="160" required placeholder="e.g. Cannot connect to VPN"></label><label>Description<textarea name="description" rows="3" placeholder="What is the user experiencing?"></textarea></label><div class="form-row"><label>Category<select name="category"><option>Networking</option><option>Identity &amp; Access</option><option>Access Request</option><option>Hardware</option><option>General</option></select></label><label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label></div><p class="form-error" id="form-error"></p><div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Create ticket</button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
